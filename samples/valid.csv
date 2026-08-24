@@ -1,0 +1,4 @@
+employee_id,employee_name,email,manager_id,manager_email,department
+E1,Ada Lovelace,ada@example.com,,,Engineering
+E2,"Hopper, Grace",grace@example.com,E1,ada@example.com,Engineering
+E3,Alan Turing,alan@example.com,E1,,Research

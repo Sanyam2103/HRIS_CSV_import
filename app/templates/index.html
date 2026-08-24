@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>HRIS CSV import preview</title>
+  </head>
+  <body>
+    <h1>HRIS CSV import preview</h1>
+    <p>Upload an HRIS CSV. Nothing is saved; results are shown in this page.</p>
+
+    <form action="/upload" method="post" enctype="multipart/form-data">
+      <label for="file">CSV file</label>
+      <input id="file" name="file" type="file" accept=".csv,text/csv" required />
+      <button type="submit">Analyze</button>
+    </form>
+
+    {% if error %}
+    <h2>Could not analyze the file</h2>
+    <p>{{ error }}</p>
+    {% endif %}
+
+    {% if result %}
+    <h2>Summary</h2>
+    <ul>
+      <li>Total source rows: {{ result.total_source_rows }}</li>
+      <li>Employees accepted for analysis: {{ result.accepted|length }}</li>
+    </ul>
+
+    <h2>Accepted employees</h2>
+    {% if result.accepted %}
+    <table border="1" cellpadding="4" cellspacing="0">
+      <thead>
+        <tr>
+          <th>Source row</th>
+          <th>Employee ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Department</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for emp in result.accepted %}
+        <tr>
+          <td>{{ emp.source_row }}</td>
+          <td>{{ emp.employee_id }}</td>
+          <td>{{ emp.employee_name }}</td>
+          <td>{{ emp.email }}</td>
+          <td>{{ emp.department }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>None.</p>
+    {% endif %}
+
+    <h2>Row-level validation errors</h2>
+    {% if result.errors %}
+    <table border="1" cellpadding="4" cellspacing="0">
+      <thead>
+        <tr>
+          <th>Source row</th>
+          <th>Error</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for err in result.errors %}
+        <tr>
+          <td>{{ err.source_row }}</td>
+          <td>{{ err.message }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>None.</p>
+    {% endif %}
+
+    <h2>Root employees (no manager)</h2>
+    {% if result.roots %}
+    <table border="1" cellpadding="4" cellspacing="0">
+      <thead>
+        <tr>
+          <th>Source row</th>
+          <th>Employee ID</th>
+          <th>Name</th>
+          <th>Email</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for emp in result.roots %}
+        <tr>
+          <td>{{ emp.source_row }}</td>
+          <td>{{ emp.employee_id }}</td>
+          <td>{{ emp.employee_name }}</td>
+          <td>{{ emp.email }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>None.</p>
+    {% endif %}
+
+    <h2>Managers and direct-report counts</h2>
+    {% if result.managers %}
+    <table border="1" cellpadding="4" cellspacing="0">
+      <thead>
+        <tr>
+          <th>Source row</th>
+          <th>Manager ID</th>
+          <th>Name</th>
+          <th>Direct reports</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in result.managers %}
+        <tr>
+          <td>{{ item.employee.source_row }}</td>
+          <td>{{ item.employee.employee_id }}</td>
+          <td>{{ item.employee.employee_name }}</td>
+          <td>{{ item.direct_reports }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>None.</p>
+    {% endif %}
+
+    <h2>Employees in a reporting cycle</h2>
+    {% if result.cyclic %}
+    <table border="1" cellpadding="4" cellspacing="0">
+      <thead>
+        <tr>
+          <th>Source row</th>
+          <th>Employee ID</th>
+          <th>Name</th>
+          <th>Email</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for emp in result.cyclic %}
+        <tr>
+          <td>{{ emp.source_row }}</td>
+          <td>{{ emp.employee_id }}</td>
+          <td>{{ emp.employee_name }}</td>
+          <td>{{ emp.email }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>None.</p>
+    {% endif %}
+    {% endif %}
+  </body>
+</html>

@@ -1,0 +1,5 @@
+employee_id,employee_name,email,manager_id,manager_email,department
+A,Alice,alice@example.com,B,,Engineering
+B,Bob,bob@example.com,A,,Engineering
+C,Carol,carol@example.com,A,,Engineering
+D,Dana,dana@example.com,,,Engineering

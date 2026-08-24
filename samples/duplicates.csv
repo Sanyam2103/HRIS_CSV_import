@@ -1,0 +1,7 @@
+employee_id,employee_name,email,manager_id,manager_email,department
+E1,Dup One,dup1@example.com,,,Engineering
+E1,Dup Two,dup2@example.com,,,Engineering
+E2,Unique,unique@example.com,E1,,Engineering
+E3,Also Unique,also@example.com,,,Sales
+E4,Email Twin A,shared@example.com,,,Sales
+E5,Email Twin B,shared@example.com,,,Sales
